@@ -9,5 +9,5 @@ class SettingsPage(Page):
          self.hover(*self.EN_LANGUAGE_BUTTON)
          self.wait_until_clickable_click(*self.RU_LANGUAGE_BUTTON)
      def verify_language_changed(self):
-          self.verify_text(self.EXPECTED_LANGUAGE,*self.EN_LANGUAGE_BUTTON)
+         self.verify_text(self.EXPECTED_LANGUAGE,*self.EN_LANGUAGE_BUTTON)
 

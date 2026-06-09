@@ -1,6 +1,6 @@
 from selenium.webdriver.common.by import By
 from pages.base_page import Page
-from time import sleep
+
 class CollapseSidebar(Page):
     # In the previous computer the settings button not working
     # MY_PROFILE_BUTTON = (By.XPATH, '//a[contains(@class,"account_block-2")]')

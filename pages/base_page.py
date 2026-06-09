@@ -1,6 +1,6 @@
-from selenium.webdriver import ActionChains
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.common.action_chains import ActionChains
 
 class Page:
     def __init__(self, driver):
@@ -21,6 +21,15 @@ class Page:
 
     def input_text(self,text,*locator):
         return self.driver.find_element(*locator).send_keys(text)
+
+    def input_text_firefox(self,text,*locator):
+        input_field = self.wait_until_appear(*locator)
+        ActionChains(self.driver) \
+            .double_click(input_field) \
+            .click(input_field) \
+            .send_keys(text) \
+            .perform()
+        self.wait.until(lambda d: input_field.get_attribute('value') == text)
 
     def wait_until_clickable(self, *locator):
         element = self.wait.until(

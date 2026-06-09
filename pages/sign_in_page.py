@@ -9,10 +9,20 @@ class SignInPage(Page):
     SIGN_IN_BUTTON = (By.XPATH,"//a[text()='Continue']")
     EXPECTED_PARTIAL_URL ='https://find.reelly.io/'
     def sign_in(self):
-      self.input_text(self.USERNAME,*self.USERNAME_FIELD)
-      self.input_text(self.PASSWORD,*self.PASSWORD_FIELD)
-      self.wait_until_clickable_click(*self.SIGN_IN_BUTTON)
+      #Chrome
+      # self.input_text(self.USERNAME,*self.USERNAME_FIELD)
+      # self.input_text(self.PASSWORD,*self.PASSWORD_FIELD)
+      #Firefox
+      for attempt in range(2):
+          try:
+           self.input_text_firefox(self.USERNAME,*self.USERNAME_FIELD)
+           self.input_text_firefox(self.PASSWORD,*self.PASSWORD_FIELD)
+           self.wait_until_clickable_click(*self.SIGN_IN_BUTTON)
+           return
+          except:
+              continue
       self.wait_until_url_contains(self.EXPECTED_PARTIAL_URL)
+
 
 
 
