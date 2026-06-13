@@ -5,7 +5,7 @@ from selenium.webdriver.common.action_chains import ActionChains
 class Page:
     def __init__(self, driver):
         self.driver = driver
-        self.wait = WebDriverWait(driver, 10)
+        self.wait = WebDriverWait(driver, 15)
 
     def open_url(self,end_url=''):
         self.driver.get(f' https://soft.reelly.io/{end_url}')
