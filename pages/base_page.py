@@ -67,3 +67,8 @@ class Page:
             EC.url_contains(expected_partial_url),
             message=f'Expected "{expected_partial_url}" not in "{self.driver.current_url}"'
         )
+
+    def is_mobile(self):
+        ua = self.driver.execute_script("return navigator.userAgent")
+        print(f"\nUser Agent: {ua}")  # 调试用，确认后可删
+        return "Mobile" in ua
